@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Demostración contacto de leads</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="index.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100">
+  <main class="mx-auto max-w-3xl px-4 py-10">
+    <section class="bg-slate-900/60 backdrop-blur rounded-3xl shadow-2xl ring-1 ring-white/10">
+      <header class="p-8 border-b border-white/10">
+        <h1 class="text-2xl md:text-3xl font-semibold tracking-tight">Demostración de llamada</h1>
+        <p class="mt-2 text-slate-300">
+          Completa los datos, y se contactará al lead para obtener sus respuestas
+        </p>
+      </header>
+      <!-- Credenciales -->
+      
+
+
+      <div class="p-6 space-y-6">
+        <!-- Frase de inicio -->
+        
+
+        
+        <div>
+          <label class="block text-sm font-medium text-slate-200">Frase introductoria:</label>
+          <div class="mt-2 space-y-3">
+            <input type="text" placeholder="Ej: Hola buenas, esta es una prueba para Martí, ¿Estás preparado?" id="frase_introductoria"
+              class="w-full rounded-xl border-0 bg-slate-800/60 px-3 py-2 text-slate-100 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500"/>
+          </div>
+        </div>
+      
+        <!-- Preguntas dinámicas -->
+        <div>
+          <label class="block text-sm font-medium text-slate-200">Preguntas:</label>
+          <div id="preguntas" class="mt-2 space-y-3">
+            <input type="text" placeholder="Pregunta 1" 
+              class="w-full rounded-xl border-0 bg-slate-800/60 px-3 py-2 text-slate-100 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500"/>
+          </div>
+          <button id="addPregunta" type="button"
+            class="mt-3 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-500">
+            Añadir pregunta
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-slate-200">Frase despedida:</label>
+          <div class="mt-2 space-y-3">
+            <input type="text" placeholder="Ej: Muchas gracias por tu tiempo, hasta otra." id="frase_despedida"
+              class="w-full rounded-xl border-0 bg-slate-800/60 px-3 py-2 text-slate-100 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500"/>
+          </div>
+        </div>
+
+        <!-- Subir Excel -->
+        
+
+        <!-- Botón enviar -->
+        <div class="pt-4">
+          <button id="btnEnviar" type="button"
+            class="rounded-xl bg-emerald-600 px-6 py-2 text-base font-semibold text-white shadow hover:bg-emerald-500">
+            Enviar
+          </button>
+        </div>
+        <div class="pt-4">
+          <button id="btnVerResultados" type="button"
+            class="rounded-xl bg-emerald-600 px-6 py-2 text-base font-semibold text-white shadow hover:bg-emerald-500">
+            Ver resultados de la llamada
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay de carga -->
+  <div id="overlay" class="hidden fixed inset-0 flex items-center justify-center bg-slate-900/80 backdrop-blur-sm z-50">
+    <div id="loading" class="flex flex-col items-center space-y-4">
+      <!-- Spinner -->
+      <div class="w-12 h-12 border-4 border-t-transparent border-emerald-400 rounded-full animate-spin"></div>
+      <p class="text-slate-200 font-medium">Procesando llamada...</p>
+    </div>
+
+    <div id="resultado" class="hidden flex-col items-center space-y-4 text-center">
+      
+      <p class="text-lg font-semibold text-emerald-400">Llamada finalizada</p>
+      <button class="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-indigo-500">
+        Descargar Excel con resultados
+      </button>
+    </div>
+  </div>
+  <!-- Pop-up de error -->
+  <div id="errorPopup" class="hidden fixed inset-0 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm z-50">
+    <div class="bg-red-600/90 text-white rounded-2xl shadow-2xl ring-1 ring-white/20 p-6 max-w-sm w-full transform transition-all scale-95 opacity-0">
+      <h2 class="text-lg font-semibold">❌ Error</h2>
+      <p id="errorMessage" class="mt-2 text-sm text-red-100"></p>
+      <div class="mt-4 flex justify-end">
+        <button id="closeError" class="rounded-xl bg-slate-800/70 px-4 py-2 text-sm font-semibold text-white shadow hover:bg-slate-700">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  
+</body>
+</html>
