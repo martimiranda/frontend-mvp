@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", function(event) {
 
 try {
     const response = await fetch("https://ready-mollusk-true.ngrok-free.app/call", {
+      
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -121,19 +122,26 @@ function hideError() {
 document.getElementById("closeError").addEventListener("click", hideError);
 
 document.getElementById("btnVerResultados").addEventListener("click", async () => {  
-  const url = "https://ready-mollusk-true.ngrok-free.app/get-resultado-encuesta/"+id_registro
+  const url = "https://ready-mollusk-true.ngrok-free.app/get-resultado-encuesta/"+id_registro;
+  
   try {
-    const response = await fetch(url); // Fetch data from the API
+    const response = await fetch(url, {
+      headers: {
+        "ngrok-skip-browser-warning": "true"
+      }
+    });
+    
     if (!response.ok) {
-    throw new Error(`HTTP error! Status: ${response.status}`);
+      throw new Error(`HTTP error! Status: ${response.status}`);
     }
-    const data = await response.json(); // Parse response as JSON
-    printar_data(data); // Pass the data to the processing function
-    } catch (error) {
+
+    const data = await response.json();
+    printar_data(data);
+  } catch (error) {
     console.error("Error fetching data:", error.message);
   }
-  
 });
+
 
 function printar_data(data) {
   data = JSON.parse(data)
