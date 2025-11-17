@@ -27,35 +27,38 @@
 
 document.addEventListener("DOMContentLoaded", function(event) {
   let id_registro;
-  const preguntasDiv = document.getElementById('preguntas');
-  const addBtn = document.getElementById('addPregunta');
-  let contador = 1;
-  addBtn.addEventListener('click', () => {
-    contador++;
-    const input = document.createElement('input');
-    input.type = 'text';
-    input.placeholder = `Pregunta ${contador}`;
-    input.className = "w-full rounded-xl border-0 bg-slate-800/60 px-3 py-2 text-slate-100 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500";
-    preguntasDiv.appendChild(input);
-  });
+  // const preguntasDiv = document.getElementById('preguntas');
+  // const addBtn = document.getElementById('addPregunta');
+  // let contador = 1;
+  // addBtn.addEventListener('click', () => {
+  //   contador++;
+  //   const input = document.createElement('input');
+  //   input.type = 'text';
+  //   input.placeholder = `Pregunta ${contador}`;
+  //   input.className = "w-full rounded-xl border-0 bg-slate-800/60 px-3 py-2 text-slate-100 shadow-sm ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500";
+  //   preguntasDiv.appendChild(input);
+  // });
 
 
   document.getElementById("btnEnviar").addEventListener("click", async () => {
 
-    frase_introductoria = document.getElementById('frase_introductoria').value;
-    despedida = document.getElementById('frase_despedida').value;
+  //   frase_introductoria = document.getElementById('frase_introductoria').value;
+  //   despedida = document.getElementById('frase_despedida').value;
  
 
-  if (!frase_introductoria || !despedida) {
-    showError("Debes rellenar todos los campos obligatorios.");
-    return; // detener ejecución
-  }
+  // if (!frase_introductoria || !despedida) {
+  //   showError("Debes rellenar todos los campos obligatorios.");
+  //   return; // detener ejecución
+  // }
 
-  // Preguntas dinámicas
-  const preguntas = Array.from(document.querySelectorAll("#preguntas input"))
-    .map(input => input.value)
-    .filter(q => q.trim() !== "");
+  // // Preguntas dinámicas
+  // const preguntas = Array.from(document.querySelectorAll("#preguntas input"))
+  //   .map(input => input.value)
+  //   .filter(q => q.trim() !== "");
 
+  preguntas = ["Primera pregunta, ¿Actualmente te encuentras buscando piso?","Vale, y por último, ¿Cuanto es el máximo que estarías dispuesto a invertir en una vivienda?"]
+  despedida = "Perfecto, pues enviaré tus respuestas a mi superior para que se pueda poner en contacto contigo. Muchas gracias y que tenga un buen día."
+  frase_introductoria = "Hola buenas, soy una demostración de Martí Miranda. Necesito hacerte unas preguntas por tu interés en la inmobiliaria, ¿Estás preparado?"
   payload = {
     preguntas: preguntas,
     nombre_usuario: "Martí",
